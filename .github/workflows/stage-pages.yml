@@ -1,0 +1,36 @@
+name: Stage verified Pages build
+on:
+  push:
+    branches: [ci/stage-portfolio-52899691120]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  stage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: 672674c2df4b0e7ad47b9b18d87e3c8fe1eaea07
+      - uses: actions/download-artifact@v5
+        with:
+          artifact-ids: 18303280565
+          run-id: 52899691120
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/site
+          merge-multiple: true
+      - name: Stage only the verified site files on a new review branch
+        run: |
+          set -eu
+          cd "$RUNNER_TEMP/site"
+          grep -Fq '/portfolio/assets/index-CXkHDaM6.js' index.html
+          grep -Fq '/portfolio/assets/index-DvhBjkGq.css' index.html
+          cmp assets/index-DvhBjkGq.css "$GITHUB_WORKSPACE/assets/index-DvhBjkGq.css"
+          test ! -e "$GITHUB_WORKSPACE/assets/index-CXkHDaM6.js"
+          cp index.html "$GITHUB_WORKSPACE/index.html"
+          cp assets/index-CXkHDaM6.js "$GITHUB_WORKSPACE/assets/"
+          cd "$GITHUB_WORKSPACE"
+          git add index.html assets/index-CXkHDaM6.js
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Publish the verified portfolio with permanent data project links'
+          git push origin HEAD:refs/heads/release/portfolio-52899691120
