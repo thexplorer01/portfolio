@@ -319,7 +319,21 @@ export default function Home() {
               </article>;
             })}
           </div>
-          <p className="section-footnote"><span className="mono">/</span> More experiments will live here as they become clear enough to explain.</p>
+          <h3>Explore the code</h3>
+          <div className="repo-grid">
+            <a className="repo-card" href={githubUrl + "/smart-roster-management-system"}>
+              <h3>Smart roster planner ↗</h3>
+              <p>Trace a staffing gap from a SQLite schedule to a Python test that checks the repair.</p>
+            </a>
+            <a className="repo-card" href={githubUrl + "/mumbai-real-estate"}>
+              <h3>Mumbai housing explorer ↗</h3>
+              <p>Compare neighbourhoods in Streamlit using 1,500 synthetic listings and inspect the data generator.</p>
+            </a>
+            <a className="repo-card" href={githubUrl + "/Stock-Market-Trend-Analysis"}>
+              <h3>Stock trend notebook ↗</h3>
+              <p>Follow a year of daily returns from yfinance into a correlation heatmap and a regression exercise.</p>
+            </a>
+          </div>
         </section>
 
         <section className="skills-section content-section" id="skills">
@@ -337,7 +351,7 @@ export default function Home() {
 
         <section className="content-section section-wrap" id="learning"><SectionHeader index="06" eyebrow="A work in progress" title="Still learning"><span className="section-note">growth, without the performance</span></SectionHeader><div className="learning-intro"><p>I don’t think a portfolio should only show what someone already knows. This is the list I’m actively trying to get better at — in projects, not just in theory.</p></div><div className="learning-grid">{learning.map((item, index) => <div className="learning-item" key={item}><span className="learning-index">0{index + 1}</span><span>{item}</span><ArrowUpRight size={16} /></div>)}</div></section>
 
-        {!githubLoading && !githubError && githubRepos && githubRepos.length > 0 && <section className="github-section content-section" id="github"><div className="section-wrap"><SectionHeader index="07" eyebrow="Proof, not portfolio copy" title="From GitHub"><a className="text-link" href={githubUrl} target="_blank" rel="noreferrer">View profile <ExternalLink size={14} /></a></SectionHeader><div className="github-intro"><div><Github size={24} /><p>These are the public repositories currently visible on <a href={githubUrl} target="_blank" rel="noreferrer">github.com/thexplorer01</a>. No invented stats, no curated screenshots.</p></div><span className="github-live"><span className="live-dot" /> live public data</span></div><div className="repo-grid">{githubRepos.map((repo) => <a className="repo-card" href={repo.html_url} target="_blank" rel="noreferrer" key={repo.id}><div className="repo-card-top"><GitBranch size={16} /><span>{repo.language || "repository"}</span><ArrowUpRight size={15} /></div><h3>{repo.name}</h3><p>{repo.description || "No description added yet."}</p><div className="repo-footer"><span>updated {new Date(repo.updated_at).toLocaleDateString("en-IN", { month: "short", year: "numeric" })}</span><span>{repo.stargazers_count} ★</span></div></a>)}</div></div></section>}
+        {!githubLoading && !githubError && githubRepos && githubRepos.length > 0 && <section className="github-section content-section" id="github"><div className="section-wrap"><SectionHeader index="07" eyebrow="Recent activity" title="From GitHub"><a className="text-link" href={githubUrl} target="_blank" rel="noreferrer">View profile <ExternalLink size={14} /></a></SectionHeader><div className="github-intro"><div><Github size={24} /><p>Up to six recently updated repositories from <a href={githubUrl} target="_blank" rel="noreferrer">github.com/thexplorer01</a>.</p></div><span className="github-live"><span className="live-dot" /> live public data</span></div><div className="repo-grid">{githubRepos.map((repo) => <a className="repo-card" href={repo.html_url} target="_blank" rel="noreferrer" key={repo.id}><div className="repo-card-top"><GitBranch size={16} /><span>{repo.language || "repository"}</span><ArrowUpRight size={15} /></div><h3>{repo.name}</h3><p>{repo.description || "Open the repository to explore its files."}</p><div className="repo-footer"><span>updated {new Date(repo.updated_at).toLocaleDateString("en-IN", { month: "short", year: "numeric" })}</span><span>{repo.stargazers_count} ★</span></div></a>)}</div></div></section>}
 
         <section className="playground-section content-section"><div className="section-wrap playground-grid"><div><p className="eyebrow">A small tech playground</p><h2>Things I’m curious about.</h2><p className="playground-copy">The questions behind the projects are usually more interesting than the tools themselves.</p></div><div className="curiosity-list"><div><span>01</span><p>How AI actually reasons</p></div><div><span>02</span><p>Building useful software, not only tutorial projects</p></div><div><span>03</span><p>How real development teams work</p></div><div><span>04</span><p>Turning messy data into useful information</p></div></div></div></section>
 
