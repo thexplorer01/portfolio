@@ -1,0 +1,38 @@
+name: Portfolio build
+on:
+  push:
+    branches: [main, ci/portfolio-checks]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --global pnpm@10.4.1
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec vite build
+      - name: Check Pages paths and project links
+        run: |
+          grep -q '/portfolio/assets/' dist/index.html
+          for project in smart-roster-management-system mumbai-real-estate Stock-Market-Trend-Analysis; do
+            grep -Fq "$project" dist/assets/*.js
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-static
+          path: |
+            dist/index.html
+            dist/assets/
+          if-no-files-found: error
+          retention-days: 7
